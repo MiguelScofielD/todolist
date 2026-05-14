@@ -1,0 +1,92 @@
+{% extends "base.html" %} {% include 'header.html' %} {% block content %}
+
+<div class="container mt-4">
+  <div class="row">
+    <!-- LISTAS -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-title m-0">My Lists</h3>
+
+            <a
+              href="{{ url_for('create_list') }}"
+              class="btn btn-sm btn-primary"
+            >
+              New
+            </a>
+          </div>
+
+          <div class="list-group">
+            {% for todolist in todolists %}
+
+            <a
+              href="{{ url_for('view_list', list_id=todolist.id) }}"
+              class="list-group-item list-group-item-action {% if todolist.id == current_list.id %} active {% endif %}"
+            >
+              {{ todolist.name }}
+            </a>
+
+            {% else %}
+
+            <div class="list-group-item text-muted text-center">
+              No lists yet.
+            </div>
+
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="card-title m-0">{{ current_list.name }}</h3>
+
+            <span class="badge text-bg-secondary">
+              {{ current_list.tasks|length }} tasks
+            </span>
+          </div>
+
+          <!-- FORM TASK -->
+          <form method="POST" class="mb-4">
+            {{ form.hidden_tag() }}
+
+            <div class="input-group">
+              {{ form.name( class="form-control", placeholder="Add new task..."
+              ) }} {{ form.submit( class="btn btn-primary" ) }}
+            </div>
+          </form>
+
+          <!-- TASKS -->
+          <ul class="list-group">
+            {% for task in current_list.tasks %}
+
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span> {{ task.name }} </span>
+
+              <div>
+                <a href="#" class="btn btn-sm btn-outline-danger"> Delete </a>
+              </div>
+            </li>
+
+            {% else %}
+
+            <li class="list-group-item text-center text-muted">
+              No tasks yet.
+            </li>
+
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% include 'footer.html' %} {% endblock %}
